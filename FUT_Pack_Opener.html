@@ -1,0 +1,86 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FUT Unlimited</title><style>
+*{box-sizing:border-box}body{margin:0;background:#090e19;color:#fff;font:15px system-ui}main{max-width:1100px;margin:auto;padding:16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1{font-style:italic}em{color:#d5ff43}button,select{border:0;border-radius:8px;padding:12px;background:#d5ff43;color:#17200b;font-weight:bold;cursor:pointer}nav button{flex:1;background:#24334a;color:white}nav button.active{background:#d5ff43;color:#17200b}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;margin:16px 0}.pack{background:#182438;border:1px solid #35445b;border-radius:12px;padding:12px;text-align:center}.foil{height:120px;margin:0 auto 10px;width:85px;background:linear-gradient(125deg,#111,var(--c),#fff8,var(--c),#111);border:2px solid #fff5;display:grid;place-content:center;font-size:26px;font-weight:900;font-style:italic}.card{width:100%;max-width:210px;aspect-ratio:.72;position:relative;container-type:inline-size;margin:auto;color:var(--ink);background:var(--ink);clip-path:polygon(0 10%,10% 4%,30% 4%,40% 0,60% 0,70% 4%,90% 4%,100% 10%,97% 80%,85% 89%,50% 100%,15% 89%,3% 80%);isolation:isolate}.card:before{content:'';position:absolute;inset:2px;clip-path:inherit;background:linear-gradient(135deg,var(--a),var(--b),var(--a));z-index:-1}.portrait{position:absolute;left:29%;right:5%;top:7%;height:44%;overflow:hidden}.portrait img,.portrait svg{position:absolute;width:100%;height:100%;object-fit:contain;object-position:bottom}.rating{position:absolute;left:7%;top:10%;font-size:19cqw;font-weight:900;line-height:1;text-align:center}.pos{font-size:9cqw}.name{position:absolute;top:51%;left:5%;right:5%;font-size:9cqw;font-weight:900;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid}.stats{position:absolute;top:62%;left:7%;right:7%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;font-size:5.5cqw;font-weight:bold}.stats b{display:block;font-size:8cqw}.flag{position:absolute;top:77%;width:100%;text-align:center;font-size:10cqw}.type{position:absolute;top:88%;width:100%;text-align:center;font-size:5.5cqw;font-weight:bold}.arena{position:relative;height:360px;background:radial-gradient(ellipse at center,var(--glow),#030711 72%);overflow:hidden;border-radius:12px;display:grid;place-items:center;margin-top:15px}.arena .card{width:175px;animation:reveal .7s both}.screen{position:absolute;top:18%;height:62%;width:22%;background:linear-gradient(130deg,#142033,var(--glow));border:2px solid #fff8;box-shadow:0 0 25px var(--glow);display:grid;place-items:center;text-align:center;font-size:clamp(15px,4vw,32px);font-weight:bold}.left{left:3%;transform:perspective(220px) rotateY(15deg)}.right{right:3%;transform:perspective(220px) rotateY(-15deg)}.center{z-index:2;text-align:center;font-size:35px;font-weight:900;max-width:48%}.floor{position:absolute;bottom:-20%;height:48%;width:150%;background:repeating-linear-gradient(90deg,transparent 0 50px,#fff3 51px 53px),repeating-linear-gradient(0deg,#172e2a 0 22px,#2c4b40 23px 25px);transform:perspective(200px) rotateX(45deg)}@keyframes reveal{from{transform:scale(.3) translateY(80px);opacity:0}to{transform:none;opacity:1}}.muted{color:#a7b6cb;font-size:12px}.pitch{background:repeating-linear-gradient(#174d37 0 60px,#205b40 60px 120px);padding:12px}.pitch .row{justify-content:center;flex-wrap:nowrap;margin:12px 0}.pitch .row>div{width:23%}.empty{aspect-ratio:.72;border:1px dashed #fff8;display:grid;place-items:center}.score{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}</style><main><header><h1>FUT<em>26</em> <small>Unlimited</small></h1><h2 style="color:#ffdc76">◉ ∞</h2></header><nav id="nav"></nav><section id="app"></section><p class="muted">Fan simulator · Авторские рейтинги · phizmatt</p></main><script>
+const types=[['GOLD','#a88136','#f6e5aa','#49330d',0],['TOTW','#080808','#4a4331','#ffe49a',3],['TOTY','#061441','#164cd9','#ffe7a0',8],['TOTS','#073579','#159dc9','#fff1ad',6],['ICON','#e1cfa0','#fffdf0','#665121',0],['HERO','#54202a','#db8e35','#fff2bc',0],['FUTURE STARS','#43218a','#c13c9f','#fff',7],['FUT BIRTHDAY','#8b1d83','#f58fd0','#fff',5],['SHAPESHIFTERS','#07532b','#65c92b','#f4ffce',6],['WINTER WILDCARDS','#0d395b','#8ed8eb','#fff',5],['FLASHBACK','#49286c','#d6ad61','#fff1bd',6],['CENTURIONS','#50261a','#ba7844','#ffe2ab',5],['TRAILBLAZERS','#a42b15','#f99b27','#fff5d5',4],['FANTASY FUT','#372075','#1e9dcb','#fff',5],['ROAD TO FINAL','#061c65','#6e42d5','#e7eaff',4],['FUTTIES','#95116d','#ff5fa8','#fff',9],['ICON MOMENTS','#b9a375','#fffef5','#59451c',2],['GALACTIC','#100c3d','#5535bd','#a9eaff',9],['NEON LEGENDS','#052725','#04a99a','#d2ff62',8],['ECLIPSE','#050509','#59292e','#ffcc7c',9],['DIAMOND','#164a76','#a2e8fa','#fff',10],['IMMORTALS','#310e0e','#a52225','#ffdb83',10],['RETRO 18','#194557','#a9c1c5','#fff',7],['GOAT EDITION','#070709','#49401c','#ffda50',12],['WORLD CHAMPIONS','#183c37','#bc9b48','#fff4c2',8],['PHANTOM','#0b0b17','#787895','#efefff',10],['SUPERNOVA','#44102e','#ff652f','#fff1a8',11],['BLACK DIAMOND','#000','#253847','#9af4ff',12]];
+const raw=`Mbappé|91|ST|🇫🇷|231747
+Haaland|91|ST|🇳🇴|239085
+Messi|88|RW|🇦🇷|158023
+Cristiano Ronaldo|86|ST|🇵🇹|20801
+Salah|91|RW|🇪🇬|209331
+Vinícius Jr.|90|LW|🇧🇷|238794
+Bellingham|90|CAM|🏴|252371
+Rodri|91|CDM|🇪🇸|231866
+Kane|90|ST|🏴|202126
+Dembélé|90|ST|🇫🇷|231443
+Yamal|89|RW|🇪🇸|277643
+Raphinha|89|LW|🇧🇷|233419
+Wirtz|89|CAM|🇩🇪|256790
+Musiala|89|CAM|🇩🇪|256630
+Pedri|89|CM|🇪🇸|251854
+Van Dijk|90|CB|🇳🇱|203376
+Courtois|89|GK|🇧🇪|192119
+Alisson|89|GK|🇧🇷|212831
+Palmer|88|CAM|🏴|257534
+Saka|88|RW|🏴|246669
+Vitinha|89|CM|🇵🇹|251852
+Hakimi|88|RB|🇲🇦|235212
+Valverde|89|CM|🇺🇾|239053
+Rice|87|CDM|🏴|234378
+Isak|88|ST|🇸🇪|235888
+Lautaro|88|ST|🇦🇷|231478
+Saliba|88|CB|🇫🇷|243715
+Cherki|84|CAM|🇫🇷|251570
+Güler|83|CAM|🇹🇷|264309
+Gavi|84|CM|🇪🇸|264240
+Doku|83|LW|🇧🇪|243580
+Gakpo|84|LW|🇳🇱|242516
+Cucurella|84|LB|🇪🇸|239301
+Gravenberch|85|CDM|🇳🇱|242786
+Calafiori|81|CB|🇮🇹|254106
+Ferran Torres|83|ST|🇪🇸|241461
+Szoboszlai|85|CM|🇭🇺|236772
+Barkley|77|CM|🏴|201305
+Dunk|80|CB|🏴|199915
+Welbeck|78|ST|🏴|186146
+Mitoma|82|LW|🇯🇵|258239
+Souček|80|CM|🇨🇿|224034
+Pickford|83|GK|🏴|204935
+Tarkowski|80|CB|🏴|207993
+Iwobi|79|LM|🇳🇬|226790
+Leno|81|GK|🇩🇪|192563
+Raúl Jiménez|79|ST|🇲🇽|201991
+Burn|79|CB|🏴|200529
+Pope|82|GK|🏴|203841
+Bissouma|80|CDM|🇲🇱|229237
+Davies|77|CB|🏴|205923
+Süle|82|CB|🇩🇪|212190
+Can|82|CDM|🇩🇪|208333
+Goretzka|83|CM|🇩🇪|209658
+Koke|82|CM|🇪🇸|193747
+Giménez|83|CB|🇺🇾|216460`;
+const parse=s=>s.split('\n').map(l=>{let [n,r,p,f,id]=l.split('|');return {n,r:+r,p,f,id}}),players=parse(raw),legends=parse(`Pelé|98|CAM|🇧🇷|190042
+Ronaldo R9|97|ST|🇧🇷|37576
+Ronaldinho|96|LW|🇧🇷|28130
+Zidane|97|CAM|🇫🇷|1397
+Cruyff|96|CF|🇳🇱|190045
+Maldini|96|CB|🇮🇹|239
+Gullit|96|CM|🇳🇱|214100
+Henry|95|ST|🇫🇷|1625
+Yashin|94|GK|🇷🇺|214101
+Kaká|94|CAM|🇧🇷|138449
+Beckham|93|RM|🏴|250
+Buffon|95|GK|🇮🇹|1179
+Maradona|97|CAM|🇦🇷|190043
+Roberto Carlos|94|LB|🇧🇷|1040
+Pirlo|94|CM|🇮🇹|7763
+Iniesta|95|CM|🇪🇸|41
+Xavi|95|CM|🇪🇸|10535
+Rooney|94|ST|🏴|54050
+Drogba|93|ST|🇨🇮|31432
+Figo|94|RW|🇵🇹|5589`),heroes=parse(`Forlán|91|ST|🇺🇾|46175
+Di Natale|90|ST|🇮🇹|120274
+Ginola|92|LW|🇫🇷|195
+Yaya Touré|91|CM|🇨🇮|146760
+Hazard|92|LW|🇧🇪|183277
+Sneijder|91|CAM|🇳🇱|139869`);
+const packs=[...['Starter Gold','Gold Pack','Premium Gold','Jumbo Gold','Premium Players','Rare Players','Jumbo Rare','Mega Pack','Ultimate Pack'].map((n,i)=>({n,count:[3,3,5,10,8,8,16,20,30][i],cat:'Gold',chance:[.001,.008,.008,.008,.035,.035,.035,.035,.075][i]})),...[[80,3],[82,3],[83,5],[84,5],[85,3],[86,2],[87,1],[88,3],[89,5],[90,1]].map(([min,count])=>({n:min+'+ x'+count,min,count,cat:'Rating',chance:.035})),...['ATT','MID','DEF','GK'].map(g=>({n:g+' Pack',g,count:5,cat:'Position',chance:.035})),...types.slice(1,17).map((t,i)=>({n:t[0]+' Pack',t:i+1,count:1,cat:'Promo'})),...['Mystery Special','Rare Collector','Galactic Vault','GOAT Hunt','99 Rated Pack','Black Diamond Hunt','Legends Only','Supernova Vault'].map((n,i)=>({n,count:[3,5,3,5,1,5,5,3][i],cat:'Exclusive',ex:i}))];
+let club=[],opened=0;try{let s=JSON.parse(localStorage.getItem('fut-browser-v1'));if(s){club=s.club;opened=s.opened}}catch(e){}let mode='Паки',filter='Все',last=[],busy=false,timer,phase=0,pending=[],lastPack=0,battle={r:0,h:[null,null],s:[0,0],end:false};const app=document.querySelector('#app'),pick=a=>a[Math.floor(Math.random()*a.length)],clamp=n=>Math.min(99,Math.max(20,n)),group=p=>p==='GK'?'GK':['ST','LW','RW','CF'].includes(p)?'ATT':['CB','LB','RB'].includes(p)?'DEF':'MID';function save(){try{localStorage.setItem('fut-browser-v1',JSON.stringify({club,opened}))}catch(e){document.querySelector('#status').textContent='Не удалось сохранить коллекцию'}}function weighted(a){let x=Math.random()*a.reduce((s,v)=>s+v[1],0);for(let v of a){x-=v[1];if(x<0)return v[0]}return a.at(-1)[0]}const weights=[28,1.5,3,1,2,4,10,3,10,5,8,10,6,7,.8,.3,.05,.1,.025,.012,.006,.2,.002,.08,.01,.005,.001].map((w,i)=>[i+1,w]);function make(p){let t=p.t??0;if(p.ex!==undefined)t=weighted([weights,weights.filter(v=>v[0]>2),[[22,50],[18,25],[17,15],[19,7],[20,2],[21,.9],[23,.1]],[[0,65],[2,12],[4,10],[15,8],[17,3],[21,1.5],[23,.5]],[[17,25],[20,25],[21,25],[23,25]],[[0,80],[19,12],[25,6],[20,1.8],[27,.2]],[[4,100]],[[17,70],[25,20],[26,9],[27,1]]][p.ex]);else if(p.t===undefined&&Math.random()<p.chance)t=weighted(weights);if(p.g&&[4,5,16,23].includes(t))t=0;let pool=[4,16].includes(t)?legends:t===5?heroes:t===23?[...legends,...players.slice(0,4)]:players;pool=pool.filter(b=>(!p.g||group(b.p)===p.g)&&b.r+types[t][4]>=(p.min||75)&&(t===0||b.r>=83));if(!pool.length){t=0;pool=players.filter(b=>(!p.g||group(b.p)===p.g)&&b.r>=(p.min||75))}if(t===0){let x=Math.random(),band=pool.filter(b=>x<.65?b.r<80:x<.95?b.r<85&&b.r>=80:b.r>=85);if(band.length)pool=band}let b=pick(pool),r=p.ex===4||t===23?99:clamp(b.r+types[t][4]),g=group(b.p),s=(g==='GK'?[r,r-2,r-5,r+2,r-35,r]:[r+(g==='ATT'?5:-5),r+(g==='DEF'?-30:0),r+(g==='MID'?2:-5),r+(g==='DEF'?-8:2),r+(g==='DEF'?3:-30),r+(g==='DEF'?4:-6)]).map(clamp);return {...b,r,t,s}}function open(p){return Array.from({length:p.count},()=>make(p)).sort((a,b)=>b.r-a.r)}function card(c){let t=types[c.t],id=c.id.padStart(6,'0'),url='https://cdn.sofifa.net/players/'+id.slice(0,3)+'/'+id.slice(3)+'/';return `<div class="card" style="--a:${t[1]};--b:${t[2]};--ink:${t[3]}"><div class="portrait"><svg viewBox="0 0 100 100"><circle cx="50" cy="26" r="18" fill="#657080"/><path d="M10 100V75Q10 49 50 49Q90 49 90 75V100" fill="#657080"/></svg><img src="${url}25_120.png" alt="" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='${url}24_120.png'}else this.remove()"></div><div class="rating">${c.r}<div class="pos">${c.p}</div></div><div class="name">${c.n}</div><div class="stats">${(c.p==='GK'?['DIV','HAN','KIC','REF','SPD','POS']:['PAC','SHO','PAS','DRI','DEF','PHY']).map((s,i)=>`<div>${s}<b>${c.s[i]}</b></div>`).join('')}</div><div class="flag">${c.f}</div><div class="type">${t[0]}</div></div>`}function arena(c,p){let t=types[c.t],v=['FUT 26',t[0],c.f,c.p,c.n,c.r][p];return `<div class="arena" style="--glow:${t[2]}"><div class="floor"></div><div class="screen left">${v}</div><div class="screen right">${v}</div><div class="center">${p===5?card(c):v}</div></div>`}function start(i){if(busy)return;lastPack=i;pending=open(packs[i]);busy=true;phase=0;render();timer=setTimeout(advance,850)}function advance(){if(++phase>=5){finish();return}render();timer=setTimeout(advance,850)}function finish(){if(!busy)return;clearTimeout(timer);busy=false;last=pending;club.push(...last);opened++;render();save()}function tab(m){if(!busy){mode=m;render()}}function render(){document.querySelector('#nav').innerHTML=['Паки','Клуб','Состав','Редкости','1v1'].map(m=>`<button class="${mode===m?'active':''}" onclick="tab('${m}')">${m}</button>`).join('');if(busy){app.innerHTML=arena(pending[0],phase)+'<button onclick="finish()">Пропустить</button>';return}let h='';if(mode==='Паки'){if(last.length)h+=arena(last[0],5)+`<div class="grid">${last.map(card).join('')}</div><button onclick="last=[];render()">В клуб</button> <button onclick="start(lastPack)">Ещё пак</button>`;h+=`<h2>Магазин · ${packs.length} паков</h2><select onchange="filter=this.value;render()">${['Все','Gold','Rating','Position','Promo','Exclusive'].map(f=>`<option ${filter===f?'selected':''}>${f}</option>`).join('')}</select><div class="grid">${packs.map((p,i)=>filter==='Все'||filter===p.cat?`<div class="pack"><div class="foil" style="--c:${types[p.t||0][2]}">FUT<br>26</div><b>${p.n}</b><p class="muted">${p.count} карт</p><button onclick="start(${i})">Открыть ∞</button></div>`:'').join('')}</div>`}if(mode==='Клуб')h=`<h2>Коллекция · ${club.length}</h2><button onclick="club=club.filter((c,i,a)=>a.findIndex(v=>v.n===c.n&&v.t===c.t&&v.r===c.r)===i);last=[];render();save()">Убрать дубликаты</button><div class="grid">${[...club].sort((a,b)=>b.r-a.r).map(card).join('')}</div>`;if(mode==='Редкости')h=`<h2>Серии · ${new Set(club.map(c=>c.t)).size}/28</h2><div class="grid">${types.map((t,i)=>`<div class="pack" style="border-color:${t[2]}">${t[0]}<p>${club.filter(c=>c.t===i).length} карт</p></div>`).join('')}</div>`;if(mode==='Состав'){let used=new Set();h='<h2>Best XI · 4-3-3</h2><div class="pitch">'+[['LW','ST','RW'],['CM','CDM','CAM'],['LB','CB','CB','RB'],['GK']].map(row=>'<div class="row">'+row.map(p=>{let c=[...club].sort((a,b)=>b.r-a.r).find(c=>c.p===p&&!used.has(c.n));if(c)used.add(c.n);return '<div>'+(c?card(c):`<div class="empty">${p}</div>` )+'</div>'}).join('')+'</div>').join('')+'</div>'}if(mode==='1v1'){let b=battle,ready=b.h.every(Boolean);h=`<h2>${b.end?'Итоги':'Раунд '+(b.r+1)+'/5'}</h2><div class="score">${['phizmatt','yarrs'].map((n,i)=>`<div><h3>${n}</h3><h1>${b.s[i]}</h1>${b.end?'':b.h[i]?ready?card(b.h[i]):'🔒':`<button onclick="battleOpen(${i})">Mystery Pack</button>`}</div>`).join('')}</div>${b.end?`<h2>${b.s[0]===b.s[1]?'Ничья':b.s[0]>b.s[1]?'phizmatt победил':'yarrs победил'}</h2><button onclick="battle={r:0,h:[null,null],s:[0,0],end:false};render()">Реванш</button>`:ready?'<button onclick="next()">Далее</button>':''}`}app.innerHTML=h+`<p id="status" class="muted">Открыто паков: ${opened} · Карт: ${club.length}</p>`}function battleOpen(i){if(battle.h[i]||battle.end)return;battle.h[i]=open({ex:0,count:3})[0];if(battle.h.every(Boolean))battle.s=battle.s.map((s,i)=>s+battle.h[i].r);render()}function next(){if(!battle.h.every(Boolean))return;if(battle.r===4)battle.end=true;else{battle.r++;battle.h=[null,null]}render()}render();</script></html>
